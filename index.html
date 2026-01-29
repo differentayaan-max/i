@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Ayaan | Modern Web Project</title>
+<title>Reaction Speed Game | Ayaan</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
@@ -10,95 +10,73 @@
 body{
   margin:0;
   font-family:Inter,Segoe UI,Roboto,sans-serif;
-  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
-  color:#fff;
-}
-
-/* HEADER */
-header{
-  min-height:100vh;
+  background:linear-gradient(135deg,#141e30,#243b55);
+  color:white;
   display:flex;
-  flex-direction:column;
   justify-content:center;
   align-items:center;
+  height:100vh;
+}
+
+.game{
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(12px);
+  border-radius:24px;
+  padding:40px;
+  width:360px;
   text-align:center;
-  padding:20px;
+  box-shadow:0 20px 50px rgba(0,0,0,.5);
 }
-header h1{
-  font-size:56px;
-  margin-bottom:10px;
+
+h1{
+  margin-top:0;
+  font-size:32px;
 }
-header p{
-  max-width:600px;
+
+.status{
+  margin:20px 0;
   font-size:18px;
-  opacity:.9;
+  min-height:24px;
 }
-header button{
-  margin-top:30px;
-  padding:14px 28px;
+
+.box{
+  width:100%;
+  height:140px;
+  border-radius:18px;
+  background:#ff3b3b;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:24px;
+  cursor:pointer;
+  user-select:none;
+  transition:.2s;
+}
+
+.box.wait{
+  background:#444;
+  cursor:not-allowed;
+}
+
+.box.ready{
+  background:#00ffb3;
+  color:#000;
+}
+
+button{
+  margin-top:25px;
+  padding:14px 26px;
   border:none;
   border-radius:30px;
-  background:#00ffd5;
-  color:#000;
+  background:#00ffb3;
+  color:black;
   font-size:16px;
   cursor:pointer;
 }
 
-/* SECTIONS */
-section{
-  max-width:1100px;
-  margin:auto;
-  padding:80px 20px;
-}
-section h2{
-  font-size:36px;
-  margin-bottom:30px;
-  text-align:center;
-}
-
-/* CARDS */
-.cards{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:25px;
-}
-.card{
-  background:rgba(255,255,255,.08);
-  backdrop-filter:blur(12px);
-  border-radius:20px;
-  padding:30px;
-  transition:.4s;
-}
-.card:hover{
-  transform:translateY(-12px);
-  background:rgba(255,255,255,.12);
-}
-.card h3{
-  margin-top:0;
-}
-
-/* SKILLS */
-.skill{
-  margin:20px 0;
-}
-.bar{
-  height:12px;
-  background:#1a1a1a;
-  border-radius:10px;
-  overflow:hidden;
-}
-.fill{
-  height:100%;
-  background:#00ffd5;
-  width:0;
-  transition:2s;
-}
-
-/* FOOTER */
-footer{
-  text-align:center;
-  padding:40px;
-  background:#0b1a22;
+.score{
+  margin-top:20px;
+  font-size:16px;
   opacity:.85;
 }
 </style>
@@ -106,82 +84,64 @@ footer{
 
 <body>
 
-<header>
-  <h1>Ayaan</h1>
-  <p>
-    A modern web project built using pure HTML, CSS, and JavaScript.
-    This website focuses on clean design, responsiveness, and interactive UI.
-  </p>
-  <button onclick="scrollToContent()">View Project</button>
-</header>
+<div class="game">
+  <h1>Reaction Speed</h1>
+  <p>Test your reaction time</p>
 
-<section id="content">
-  <h2>Project Overview</h2>
-  <div class="cards">
+  <div class="status" id="status">Click Start to begin</div>
 
-    <div class="card">
-      <h3>Modern UI Design</h3>
-      <p>
-        Uses glassmorphism, gradients, and smooth animations
-        inspired by modern web standards.
-      </p>
-    </div>
+  <div class="box wait" id="box">WAIT</div>
 
-    <div class="card">
-      <h3>Responsive Layout</h3>
-      <p>
-        Automatically adapts to mobile, tablet, and desktop
-        using CSS Grid and Flexbox.
-      </p>
-    </div>
+  <button onclick="start()">Start</button>
 
-    <div class="card">
-      <h3>Pure JavaScript</h3>
-      <p>
-        No external libraries or frameworks were used.
-        All interactions are written from scratch.
-      </p>
-    </div>
-
-  </div>
-</section>
-
-<section>
-  <h2>Technical Skills Demonstrated</h2>
-
-  <div class="skill">
-    HTML & CSS
-    <div class="bar"><div class="fill" style="width:95%"></div></div>
-  </div>
-
-  <div class="skill">
-    JavaScript Logic
-    <div class="bar"><div class="fill" style="width:90%"></div></div>
-  </div>
-
-  <div class="skill">
-    UI / UX Design
-    <div class="bar"><div class="fill" style="width:88%"></div></div>
-  </div>
-</section>
-
-<section>
-  <h2>Why This Project</h2>
-  <p style="text-align:center;max-width:700px;margin:auto;opacity:.9">
-    This project demonstrates understanding of modern web design,
-    layout systems, responsiveness, and interactive behavior using
-    fundamental web technologies.
-  </p>
-</section>
-
-<footer>
-  Designed & Developed by Ayaan • HTML • CSS • JavaScript
-</footer>
+  <div class="score" id="score">Best: —</div>
+</div>
 
 <script>
-function scrollToContent(){
-  document.getElementById("content").scrollIntoView({behavior:"smooth"});
+let box=document.getElementById("box");
+let status=document.getElementById("status");
+let scoreEl=document.getElementById("score");
+
+let startTime=0;
+let timeout=null;
+let best=null;
+let playing=false;
+
+function start(){
+  clearTimeout(timeout);
+  box.className="box wait";
+  box.innerText="WAIT";
+  status.innerText="Wait for green…";
+  playing=false;
+
+  let delay=1000+Math.random()*3000;
+
+  timeout=setTimeout(()=>{
+    box.className="box ready";
+    box.innerText="CLICK!";
+    status.innerText="NOW!";
+    startTime=Date.now();
+    playing=true;
+  },delay);
 }
+
+box.onclick=()=>{
+  if(!playing){
+    status.innerText="Too early!";
+    clearTimeout(timeout);
+    return;
+  }
+  let reaction=Date.now()-startTime;
+  status.innerText=`Reaction Time: ${reaction} ms`;
+  playing=false;
+
+  if(best===null||reaction<best){
+    best=reaction;
+    scoreEl.innerText=`Best: ${best} ms`;
+  }
+  box.className="box wait";
+  box.innerText="DONE";
+};
 </script>
 
 </body>

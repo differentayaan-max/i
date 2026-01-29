@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Reaction Speed Game | Ayaan</title>
+<title>Memory Match Game | Ayaan</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
@@ -10,22 +10,22 @@
 body{
   margin:0;
   font-family:Inter,Segoe UI,Roboto,sans-serif;
-  background:linear-gradient(135deg,#141e30,#243b55);
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
   color:white;
   display:flex;
   justify-content:center;
   align-items:center;
-  height:100vh;
+  min-height:100vh;
 }
 
 .game{
   background:rgba(255,255,255,.08);
   backdrop-filter:blur(12px);
   border-radius:24px;
-  padding:40px;
-  width:360px;
-  text-align:center;
+  padding:30px;
+  width:380px;
   box-shadow:0 20px 50px rgba(0,0,0,.5);
+  text-align:center;
 }
 
 h1{
@@ -33,51 +33,59 @@ h1{
   font-size:32px;
 }
 
-.status{
-  margin:20px 0;
-  font-size:18px;
-  min-height:24px;
+.stats{
+  display:flex;
+  justify-content:space-between;
+  margin:15px 0 25px;
+  font-size:16px;
+  opacity:.9;
 }
 
-.box{
-  width:100%;
-  height:140px;
-  border-radius:18px;
-  background:#ff3b3b;
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.card{
+  height:70px;
+  border-radius:14px;
+  background:#1f1f1f;
   display:flex;
   justify-content:center;
   align-items:center;
-  font-size:24px;
+  font-size:32px;
   cursor:pointer;
   user-select:none;
-  transition:.2s;
+  transition:.25s;
 }
 
-.box.wait{
-  background:#444;
-  cursor:not-allowed;
+.card.open,
+.card.matched{
+  background:#00ffd5;
+  color:black;
 }
 
-.box.ready{
-  background:#00ffb3;
-  color:#000;
+.card.matched{
+  cursor:default;
+  opacity:.8;
 }
 
 button{
   margin-top:25px;
-  padding:14px 26px;
+  padding:14px 28px;
   border:none;
   border-radius:30px;
-  background:#00ffb3;
+  background:#00ffd5;
   color:black;
   font-size:16px;
   cursor:pointer;
 }
 
-.score{
-  margin-top:20px;
-  font-size:16px;
-  opacity:.85;
+footer{
+  margin-top:15px;
+  font-size:13px;
+  opacity:.6;
 }
 </style>
 </head>
@@ -85,63 +93,108 @@ button{
 <body>
 
 <div class="game">
-  <h1>Reaction Speed</h1>
-  <p>Test your reaction time</p>
+  <h1>Memory Match</h1>
+  <p>Match all pairs with minimum moves</p>
 
-  <div class="status" id="status">Click Start to begin</div>
+  <div class="stats">
+    <div>Moves: <span id="moves">0</span></div>
+    <div>Matches: <span id="matches">0</span>/8</div>
+  </div>
 
-  <div class="box wait" id="box">WAIT</div>
+  <div class="grid" id="grid"></div>
 
-  <button onclick="start()">Start</button>
+  <button onclick="resetGame()">Restart</button>
 
-  <div class="score" id="score">Best: —</div>
+  <footer>Pure HTML • CSS • JavaScript</footer>
 </div>
 
 <script>
-let box=document.getElementById("box");
-let status=document.getElementById("status");
-let scoreEl=document.getElementById("score");
+const symbols=["🍎","🍌","🍇","🍓","🍒","🍉","🥝","🍍"];
+let cards=[];
+let first=null;
+let second=null;
+let lock=false;
+let moves=0;
+let matched=0;
 
-let startTime=0;
-let timeout=null;
-let best=null;
-let playing=false;
+const grid=document.getElementById("grid");
+const movesEl=document.getElementById("moves");
+const matchesEl=document.getElementById("matches");
 
-function start(){
-  clearTimeout(timeout);
-  box.className="box wait";
-  box.innerText="WAIT";
-  status.innerText="Wait for green…";
-  playing=false;
-
-  let delay=1000+Math.random()*3000;
-
-  timeout=setTimeout(()=>{
-    box.className="box ready";
-    box.innerText="CLICK!";
-    status.innerText="NOW!";
-    startTime=Date.now();
-    playing=true;
-  },delay);
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    let j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
 }
 
-box.onclick=()=>{
-  if(!playing){
-    status.innerText="Too early!";
-    clearTimeout(timeout);
+function createGame(){
+  grid.innerHTML="";
+  cards=shuffle([...symbols,...symbols]);
+  cards.forEach(sym=>{
+    let c=document.createElement("div");
+    c.className="card";
+    c.dataset.symbol=sym;
+    c.onclick=()=>flip(c);
+    grid.appendChild(c);
+  });
+}
+
+function flip(card){
+  if(lock||card===first||card.classList.contains("matched")) return;
+
+  card.classList.add("open");
+  card.innerText=card.dataset.symbol;
+
+  if(!first){
+    first=card;
     return;
   }
-  let reaction=Date.now()-startTime;
-  status.innerText=`Reaction Time: ${reaction} ms`;
-  playing=false;
 
-  if(best===null||reaction<best){
-    best=reaction;
-    scoreEl.innerText=`Best: ${best} ms`;
+  second=card;
+  moves++;
+  movesEl.innerText=moves;
+
+  if(first.dataset.symbol===second.dataset.symbol){
+    first.classList.add("matched");
+    second.classList.add("matched");
+    matched++;
+    matchesEl.innerText=matched;
+    resetPick();
+    if(matched===8){
+      setTimeout(()=>alert("You won in "+moves+" moves!"),300);
+    }
+  }else{
+    lock=true;
+    setTimeout(()=>{
+      first.classList.remove("open");
+      second.classList.remove("open");
+      first.innerText="";
+      second.innerText="";
+      resetPick();
+      lock=false;
+    },800);
   }
-  box.className="box wait";
-  box.innerText="DONE";
-};
+}
+
+function resetPick(){
+  first=null;
+  second=null;
+}
+
+function resetGame(){
+  moves=0;
+  matched=0;
+  movesEl.innerText=0;
+  matchesEl.innerText=0;
+  first=null;
+  second=null;
+  lock=false;
+  createGame();
+}
+
+createGame();
 </script>
 
 </body>

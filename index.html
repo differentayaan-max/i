@@ -2,18 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Ayaan | Interactive Showcase</title>
+<title>Ayaan | Modern Web Project</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
 *{box-sizing:border-box}
 body{
   margin:0;
-  font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto;
-  background:radial-gradient(circle at top,#1a1a2e,#0b0b12);
-  color:white;
-  overflow-x:hidden;
+  font-family:Inter,Segoe UI,Roboto,sans-serif;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:#fff;
 }
+
+/* HEADER */
 header{
   min-height:100vh;
   display:flex;
@@ -21,110 +22,84 @@ header{
   justify-content:center;
   align-items:center;
   text-align:center;
+  padding:20px;
 }
 header h1{
   font-size:56px;
-  margin:0;
-}
-header span{
-  color:#ff9f0a;
+  margin-bottom:10px;
 }
 header p{
-  opacity:.8;
-  font-size:20px;
+  max-width:600px;
+  font-size:18px;
+  opacity:.9;
 }
-.scroll{
-  margin-top:40px;
-  animation:bounce 2s infinite;
-}
-@keyframes bounce{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(10px)}
+header button{
+  margin-top:30px;
+  padding:14px 28px;
+  border:none;
+  border-radius:30px;
+  background:#00ffd5;
+  color:#000;
+  font-size:16px;
+  cursor:pointer;
 }
 
+/* SECTIONS */
 section{
-  padding:80px 20px;
   max-width:1100px;
   margin:auto;
+  padding:80px 20px;
+}
+section h2{
+  font-size:36px;
+  margin-bottom:30px;
+  text-align:center;
 }
 
+/* CARDS */
 .cards{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
   gap:25px;
 }
-
 .card{
-  background:rgba(255,255,255,.05);
-  backdrop-filter:blur(10px);
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(12px);
   border-radius:20px;
   padding:30px;
-  box-shadow:0 20px 40px rgba(0,0,0,.4);
   transition:.4s;
 }
 .card:hover{
-  transform:translateY(-10px) scale(1.02);
+  transform:translateY(-12px);
+  background:rgba(255,255,255,.12);
+}
+.card h3{
+  margin-top:0;
 }
 
-.card h3{margin-top:0}
-.card p{opacity:.8}
-
-.badge{
-  display:inline-block;
-  padding:6px 12px;
-  border-radius:20px;
-  background:#ff9f0a;
-  color:black;
-  font-size:14px;
-  margin-bottom:10px;
-}
-
-button{
-  padding:14px 22px;
-  border:none;
-  border-radius:14px;
-  background:#ff9f0a;
-  font-size:16px;
-  cursor:pointer;
-}
-button:hover{opacity:.85}
-
-footer{
-  padding:40px;
-  text-align:center;
-  opacity:.6;
-}
-
-/* Skill bars */
+/* SKILLS */
 .skill{
-  margin:15px 0;
+  margin:20px 0;
 }
 .bar{
   height:12px;
-  background:#222;
+  background:#1a1a1a;
   border-radius:10px;
   overflow:hidden;
 }
 .fill{
   height:100%;
+  background:#00ffd5;
   width:0;
-  background:#ff9f0a;
-  transition:1.5s;
+  transition:2s;
 }
 
-/* Floating dots */
-.dot{
-  position:fixed;
-  width:6px;
-  height:6px;
-  background:#ff9f0a;
-  border-radius:50%;
-  opacity:.3;
-  animation:float linear infinite;
-}
-@keyframes float{
-  from{transform:translateY(100vh)}
-  to{transform:translateY(-10vh)}
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:40px;
+  background:#0b1a22;
+  opacity:.85;
 }
 </style>
 </head>
@@ -132,76 +107,80 @@ footer{
 <body>
 
 <header>
-  <h1>Hi, I’m <span>Ayaan</span></h1>
-  <p>I build interactive things with pure JavaScript</p>
-  <div class="scroll">⬇ Scroll</div>
+  <h1>Ayaan</h1>
+  <p>
+    A modern web project built using pure HTML, CSS, and JavaScript.
+    This website focuses on clean design, responsiveness, and interactive UI.
+  </p>
+  <button onclick="scrollToContent()">View Project</button>
 </header>
 
-<section>
-  <h2>✨ What I Can Build</h2>
+<section id="content">
+  <h2>Project Overview</h2>
   <div class="cards">
 
     <div class="card">
-      <span class="badge">Logic</span>
-      <h3>Interactive Apps</h3>
-      <p>Apps that react instantly to user input — smooth, fast, and clean.</p>
+      <h3>Modern UI Design</h3>
+      <p>
+        Uses glassmorphism, gradients, and smooth animations
+        inspired by modern web standards.
+      </p>
     </div>
 
     <div class="card">
-      <span class="badge">Design</span>
-      <h3>Modern UI</h3>
-      <p>Dark themes, glassmorphism, animations, and iOS-style layouts.</p>
+      <h3>Responsive Layout</h3>
+      <p>
+        Automatically adapts to mobile, tablet, and desktop
+        using CSS Grid and Flexbox.
+      </p>
     </div>
 
     <div class="card">
-      <span class="badge">Code</span>
       <h3>Pure JavaScript</h3>
-      <p>No frameworks. Just real logic, math, and creativity.</p>
+      <p>
+        No external libraries or frameworks were used.
+        All interactions are written from scratch.
+      </p>
     </div>
 
   </div>
 </section>
 
 <section>
-  <h2>🧠 Skills</h2>
+  <h2>Technical Skills Demonstrated</h2>
 
   <div class="skill">
-    HTML / CSS
+    HTML & CSS
     <div class="bar"><div class="fill" style="width:95%"></div></div>
   </div>
 
   <div class="skill">
-    JavaScript
+    JavaScript Logic
     <div class="bar"><div class="fill" style="width:90%"></div></div>
   </div>
 
   <div class="skill">
-    Logic & Problem Solving
-    <div class="bar"><div class="fill" style="width:92%"></div></div>
+    UI / UX Design
+    <div class="bar"><div class="fill" style="width:88%"></div></div>
   </div>
 </section>
 
 <section>
-  <h2>👀 Why This Is Cool</h2>
-  <p>
-    This entire website is built in one file.
-    No libraries. No frameworks.
-    Just creativity and code.
+  <h2>Why This Project</h2>
+  <p style="text-align:center;max-width:700px;margin:auto;opacity:.9">
+    This project demonstrates understanding of modern web design,
+    layout systems, responsiveness, and interactive behavior using
+    fundamental web technologies.
   </p>
 </section>
 
 <footer>
-  Built by Ayaan • Pure HTML + CSS + JS
+  Designed & Developed by Ayaan • HTML • CSS • JavaScript
 </footer>
 
 <script>
-for(let i=0;i<40;i++){
-  let d=document.createElement("div");
-  d.className="dot";
-  d.style.left=Math.random()*100+"vw";
-  d.style.animationDuration=(5+Math.random()*10)+"s";
-  d.style.opacity=Math.random();
-  document.body.appendChild(d);
+function scrollToContent(){
+  document.getElementById("content").scrollIntoView({behavior:"smooth"});
 }
 </script>
 
